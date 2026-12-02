@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="查詢 116 學年度大學申請入學條件，對照 113 至 115 學年度篩選與分發結果。">
-<title>116 學年度｜大學申請入學查詢</title>
+<title>Uni Finder｜116 學年度大學申請入學查詢</title>
 <style>
 :root{color-scheme:light;--ink:#182e2b;--muted:#526760;--brand:#13594d;--line:#dbe6e0;--mint:#eaf4ed;--paper:#f4f7f5;--white:#fff}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 system-ui,"PingFang TC","Microsoft JhengHei",sans-serif}button,input,select,textarea{font:inherit;color:inherit}button,select{cursor:pointer}button{border:1px solid var(--line);border-radius:.7rem;background:var(--white);padding:.5rem .8rem}button:hover{border-color:#78a496;background:var(--mint)}button[aria-pressed=true],.primary{background:var(--brand);color:white;border-color:var(--brand)}.primary:hover,button[aria-pressed=true]:hover{background:#0e433a}button:disabled{opacity:.5;cursor:default}:focus-visible{outline:3px solid #c48b25;outline-offset:3px}a{color:var(--brand)}.wrap{max-width:1100px;margin:auto;padding-inline:clamp(1rem,4vw,2.5rem)}header{background:#133c35;color:#fff;padding:1.7rem 0 2rem}header p{margin:.2rem 0;color:#d8eee2}h1{font-size:clamp(1.7rem,5vw,2.7rem);line-height:1.2;margin:.2em 0 .35em;letter-spacing:.015em}h2,h3,p{margin-top:0}h2{line-height:1.35}main{padding-block:1rem 7rem}.nav,.actions,.chips,.summary{display:flex;gap:.55rem;flex-wrap:wrap;align-items:center}.nav{margin-bottom:1rem}.panel,.card,.block{background:var(--white);border:1px solid var(--line);border-radius:1rem;padding:1rem}.panel{margin-bottom:.8rem}.field{display:grid;gap:.25rem;font-weight:650}input,select,textarea{width:100%;min-width:0;background:#fff;border:1px solid #b8cbc2;border-radius:.6rem;padding:.65rem}.filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.7rem;margin-top:.7rem}details{margin-top:.8rem}summary{cursor:pointer;font-weight:650;color:var(--brand)}fieldset{border:0;padding:0;margin:.65rem 0 0}.subject{display:inline-flex;align-items:center;gap:.25rem;padding:.2rem .45rem}.subject input{width:auto;accent-color:var(--brand)}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}.card{display:flex;flex-direction:column;gap:.55rem}.card h2{font-size:1.16rem;margin:0}.school,.muted,.small{color:var(--muted)}.school{font-size:.9rem;margin:0}.small{font-size:.88rem}.summary{align-items:stretch}.summary span,.pill{border-radius:.5rem;background:var(--mint);padding:.15rem .45rem;font-size:.89rem}.card p{margin:0}.card .actions{margin-top:auto;padding-top:.25rem}.count{margin:.7rem 0;font-weight:650}.more{display:block;margin:1rem auto}.tray{position:fixed;inset:auto 0 0;background:#133c35;color:white;padding:.65rem 0 max(.65rem,env(safe-area-inset-bottom));z-index:1}.tray .wrap{display:flex;justify-content:space-between;gap:.5rem;align-items:center}.tray button{color:#133c35}.block{margin-bottom:.65rem}.block h3{margin-bottom:.4rem}.values{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,10rem),1fr));gap:.3rem .9rem;margin:.3rem 0 0}.values div{border-top:1px solid var(--line);padding:.3rem 0}.values dt{font-size:.85rem;color:var(--muted)}.values dd{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}.compare{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:.75rem}.compare>div{overflow-wrap:anywhere}.compare p{margin-bottom:0}.sectionhead{margin:1.1rem 0 .55rem}.note{display:grid;gap:.2rem}.note textarea{resize:vertical}.notice{background:#fff6df;padding:.65rem .8rem;border-radius:.6rem}.toast{position:fixed;z-index:2;left:50%;bottom:5rem;transform:translateX(-50%);background:#173e37;color:#fff;padding:.55rem .85rem;border-radius:.7rem;max-width:90vw}.notes p{margin:0 0 .35rem}.changed{background:#edf0ee}footer{margin-top:2rem;color:var(--muted);font-size:.88rem}[hidden]{display:none!important}@media(max-width:650px){.grid,.compare{grid-template-columns:1fr}.compare>div+div{border-top:1px solid var(--line);padding-top:.6rem}.filters{grid-template-columns:1fr 1fr}.filters label:first-child{grid-column:1/-1}.card .actions button{flex:1 1 auto}}
 /* Pink theme */
@@ -123,13 +123,24 @@ h1 { font-size: clamp(1.95rem, 5.5vw, 2.95rem); }
   .nav button { font-size: 1rem; }
   .tray .wrap { flex-wrap: wrap; }
 }
+
+.grade-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,8rem),1fr));gap:.6rem;margin:.55rem 0}
+#grade-panel > details{margin-top:0}
+#grade-panel summary + p{margin:.55rem 0}
+#grade-panel fieldset{border:1px solid var(--line);padding:.45rem .65rem;border-radius:.75rem}
+.block h4{margin:.8rem 0 .35rem}
+.block ol{padding-inline-start:1.6rem;margin:.4rem 0}
+[data-stage]{display:grid;gap:.65rem}
+[data-stage] button{justify-self:start}
+.stage-copy{margin:0 0 .8rem}
 </style>
 </head>
 <body>
-<header><div class="wrap"><p>116 學年度</p><h1>大學申請入學查詢</h1><p id="coverage"></p></div></header>
+<header><div class="wrap"><p>116 學年度</p><h1>Uni Finder</h1><p>大學申請入學查詢</p><p id="coverage"></p></div></header>
 <main class="wrap">
 <nav class="nav" aria-label="主要功能"><button data-nav="search">找校系</button><button data-nav="saved">我的清單</button><button data-nav="compare">比較校系</button><button data-nav="guide">欄位說明</button></nav>
 <section id="search">
+<div id="grade-panel"></div>
 <div class="panel">
 <label class="field">搜尋學校或科系<input type="search" id="query" placeholder="例如：台大外文、陽交大電機、物治" autocomplete="off"></label>
 <div class="filters"><label class="field">學校<select id="school"></select></label><label class="field">學群<select id="group"></select></label><label class="field">篩選科目<select id="subject"></select></label></div>
@@ -272,12 +283,139 @@ function timesText(r) {
 }
 const annual = (item,year) => item.history.filter(r=>r[3]===year);
 const stages = r => r.slice(18,22).filter(valid).join(' → ') || '—';
+const officialRules = 'https://www.cac.edu.tw/apply116/query.php';
+const levels = ['頂','前','均','後','底'];
+const stages116 = new Map(load('admissions116-second-v1', []));
+const statusOptions = ['想申請','還在考慮','想問老師'];
+const statuses = new Map(load('admissions116-status-v1', []));
+const myGrades = load('admissions116-grades-v1', {});
+const standards = load('admissions116-standards-v1', {});
+const tokens = ['國','英','數A','數B','社','自'];
+const gradeValue = v => /^(?:[0-9]|1[0-5])$/.test(String(v ?? '')) ? Number(v) : null;
+function subjectList(raw) {
+  const text=raw.normalize('NFKC').toUpperCase().replace(/國文/g,'國').replace(/英文/g,'英').replace(/社會/g,'社').replace(/自然/g,'自').replace(/[\s+＋、,，]/g,'');
+  const parts=text.match(/數[AB]|國|英|社|自/g) || [];
+  return parts.join('')===text && new Set(parts).size===parts.length ? parts : [];
+}
+const namesFor = parts => parts.map(s=>subjects[tokens.indexOf(s)]).join('＋');
+function gradeSummary(row) {
+  const result=[];
+  subjects.forEach((subject,i)=>{
+    const required=row[4+i];
+    if(!valid(required)) return;
+    const mine=myGrades[i];
+    let message;
+    if(i===6) message=mine ? (['A','B','C','F'].indexOf(mine)<=['A','B','C','F'].indexOf(required)?'達到檢定':'未達檢定')+'（我的 '+mine+'）' : '未輸入英聽';
+    else {
+      const target=gradeValue(standards[i+required]), score=gradeValue(mine);
+      message=target===null?'未設定 116 五標':score===null?'未輸入級分':score>=target?'達到檢定（'+score+'／門檻 '+target+'）':'差 '+(target-score)+' 級分（'+score+'／門檻 '+target+'）';
+    }
+    result.push([subject+'・'+required,message]);
+  });
+  return result;
+}
+function difference(raw) {
+  const m=raw.trim().match(/^(.+?)(\d{1,3})$/);
+  const parts=m ? subjectList(m[1]) : [];
+  if(!parts.length || Number(m[2])>parts.length*15) return '';
+  const own=parts.map(s=>gradeValue(myGrades[tokens.indexOf(s)]));
+  if(own.includes(null)) return '未輸入 '+namesFor(parts)+' 的完整級分';
+  const score=own.reduce((a,b)=>a+b,0), delta=score-Number(m[2]);
+  return '我的'+(parts.length>1?'加總 ':' ')+score+'，'+(delta===0?'相同':delta>0?'高 '+delta+' 級分':'差 '+(-delta)+' 級分');
+}
+function gradePanel(){
+  const select=(n,v)=>'<option value="">未填</option>'+n.map(x=>'<option'+(String(x)===String(v)?' selected':'')+'>'+x+'</option>').join('');
+  const fields=subjects.map((s,i)=>'<label class="field">'+s+'<select data-grade="'+i+'">'+select(i===6?['A','B','C','F']:sequence(0,15),myGrades[i])+'</select></label>').join('');
+  const five=subjects.slice(0,6).map((s,i)=>'<fieldset><legend>'+s+'</legend><div class="grade-grid">'+levels.map(l=>'<label class="field">'+l+'標<select data-standard="'+i+l+'">'+select(sequence(0,15),standards[i+l])+'</select></label>').join('')+'</div></fieldset>').join('');
+  return '<details class="panel"><summary>我的學測級分</summary><p class="small">輸入一次，搜尋結果與校系詳情會帶入。級分儲存在此瀏覽器。</p><div class="grade-grid">'+fields+'</div><details><summary>設定 116 學年度五標</summary><p class="small">甄選會預定 2027 年 2 月 25 日下午開放查詢 116 學測五標，請依官方公布填寫。系統會用你填的數字判定是否達到檢定。</p>'+five+'</details><p class="small"><a href="https://www.ceec.edu.tw/" target="_blank" rel="noopener">大考中心</a></p></details>';
+}
+function stepsFor(r) {
+  const steps = tokens.map((s,i)=>({parts:[s], label:subjects[i], ratio:Number(r[11+i])})).filter(x=>x.ratio>0);
+  const parts=subjectList(r[17]), ratio=Number(r[18]);
+  if(parts.length && ratio>0) steps.push({parts,label:namesFor(parts)+'級分加總',ratio});
+  const byRatio=new Map();
+  steps.sort((a,b)=>b.ratio-a.ratio);
+  for(const step of steps) {
+    if(!byRatio.has(step.ratio)) byRatio.set(step.ratio,[]);
+    byRatio.get(step.ratio).push(step);
+  }
+  return [...byRatio.entries()];
+}
+function stepList(r) {
+  const steps=stepsFor(r);
+  return steps.length?'<ol>'+steps.map(([ratio,list])=>'<li>用 <strong>'+escape(list.map(x=>x.label).join('、'))+'</strong> 篩選（'+ratio+' 倍）'+(list.length>1?'。同倍率的採計方式請看分則。':'')+
+    list.filter(x=>x.parts.length>1).map(x=>{
+      const own=x.parts.map(subject=>gradeValue(myGrades[tokens.indexOf(subject)]));
+      return own.includes(null)?'':'<br><span class="small">我的加總 '+own.reduce((a,b)=>a+b,0)+' 級分</span>';
+    }).join('')+'</li>').join('')+'</ol>':'<p class="small">原表未列學測倍率，請查校系分則。</p>';
+}
+function pastSteps(row, currentRow) {
+  return '<ol>'+row.slice(18,22).filter(valid).map(v=>{
+    const delta=difference(v);
+    const match=v.trim().match(/^(.+?)\d{1,3}$/);
+    const parts=match?subjectList(match[1]):[];
+    const index=stepsFor(currentRow).findIndex(([,list])=>list.length===1 && parts.length && [...list[0].parts].sort().join(',')===[...parts].sort().join(','));
+    return '<li>'+escape(v)+(delta?' · '+escape(delta):'')+(index>=0?' <span class="small">（同 116 第 '+(index+1)+' 關採計科目）</span>':'')+'</li>';
+  }).join('')+'</ol>';
+}
+function gradeDetail(item) {
+  const result=gradeSummary(item.row);
+  const past=annual(item,'115');
+  return '<article class="block"><h3>我的級分對照</h3><h4>116 學年度檢定</h4>'+
+   (result.length?'<dl class="values">'+result.map(([s,m])=>'<div><dt>'+escape(s)+'</dt><dd>'+escape(m)+'</dd></div>').join('')+'</dl>':'<p>原表未列學測或英聽檢定。</p>')+
+   '<h4>115 學年度實際篩選對照</h4>'+
+   (past.some(r=>r.slice(18,22).some(valid))?past.filter(r=>r.slice(18,22).some(valid)).map(r=>pastSteps(r,item.row)).join(''):'<p>原表未列 115 篩選級分。</p>')+
+   '<p class="small">歷年結果供參考。術科或其他無法換算為學測級分的欄位會保留原文。</p></article>';
+}
+const stageData = id => stages116.get(id) || {};
+const isoDay = day => /^2027-\d{2}-\d{2}$/.test(day || '') && Number.isFinite(Date.parse(day)) && new Date(day).toISOString().slice(0,10)===day;
+function dateRange(entry) {
+  return isoDay(entry.start) && (!entry.end || (isoDay(entry.end) && entry.end>=entry.start)) ? [entry.start,entry.end||entry.start] : null;
+}
+function overlap(items) {
+  const ranges=items.map(x=>dateRange(stageData(x.id)));
+  const hits=new Set();
+  ranges.forEach((a,i)=>{ if(a) ranges.slice(i+1).forEach((b,j)=>{if(b && a[0]<=b[1] && b[0]<=a[1]) { hits.add(items[i].id);hits.add(items[i+j+1].id); }});});
+  return hits;
+}
+function stageSummary(id, conflict=false) {
+  const entry=stageData(id), dates=dateRange(entry);
+  const url=/^https:\/\//i.test(entry.source || '')?entry.source:officialRules;
+  return (conflict?'<p class="notice">日期重疊，請確認個人場次。</p>':'')+
+    '<p><strong>甄試日期</strong> '+(dates?escape(dates[0]+(dates[1]!==dates[0]?' 至 '+dates[1]:'')):escape(entry.dateNote||'待核對分則'))+
+    '</p><p><strong>甄試方式</strong> '+escape(entry.method||'待核對分則')+'</p><p><strong>備審項目</strong> '+escape(entry.materials||'待核對分則')+
+    '</p><p><a href="'+escape(url)+'" target="_blank" rel="noopener">'+(url===officialRules?'查 116 官方校系分則':'查看資料來源')+'</a></p>';
+}
+function stageEditor(id) {
+  const entry=stageData(id);
+  const input=(key,title,type='text')=>'<label class="field">'+title+'<input name="'+key+'" type="'+type+'" value="'+escape(entry[key]||'')+'"></label>';
+  return '<article class="block"><h3>116 學年度二階準備</h3><p class="small">全國甄試區間為 5 月 13 至 30 日，各校系日期自訂。<a href="https://www.cac.edu.tw/apply116/schedule.php" target="_blank" rel="noopener">甄選會重要時程</a></p><p class="small"><a href="https://www.cac.edu.tw/apply116/system/ColQry_116ApplyxForStudent_F75reOza/STestDate.htm" target="_blank" rel="noopener">依甄試日期查詢</a> ・ <a href="https://www.cac.edu.tw/apply116/system/ColQry_116ApplyxForStudent_F75reOza/LP_MultiQuery/index.php" target="_blank" rel="noopener">依備審項目查詢</a></p>'+stageSummary(id)+
+  '<details><summary>記下從分則核對的資料</summary><p class="small">紀錄儲存在此瀏覽器。只填起日代表單日。若免到校或分則另有說明，可填日期備註。</p><form data-stage="'+id+'">'+
+  '<div class="grade-grid">'+input('start','甄試起日','date')+input('end','甄試迄日','date')+'</div>'+input('dateNote','日期備註')+
+  input('method','甄試方式（面試、筆試等）')+'<label class="field">備審項目<textarea name="materials" rows="3">'+escape(entry.materials||'')+'</textarea></label>'+
+  input('source','簡章網址','url')+'<button class="primary" type="submit">儲存二階資料</button></form></details></article>';
+}
+async function copyText(text, success) {
+  try { await navigator.clipboard.writeText(text); notify(success); }
+  catch { window.prompt('選取並複製',text); }
+}
+function savedText() {
+  return [...saved].filter(([id])=>records[id]).map(([id,note])=>{
+    const r=records[id].row;
+    return [r[0]+' '+r[1],statuses.get(id)||'未分類',note].filter(Boolean).join('｜');
+  }).join('\n');
+}
+function savedStatus(id) {
+  return '<label class="field small">討論狀態<select data-status="'+id+'"><option value="">未分類</option>'+statusOptions.map(status=>'<option'+(statuses.get(id)===status?' selected':'')+'>'+status+'</option>').join('')+'</select></label>';
+}
+
 function card(item, isSaved=false) {
   const {id,row:r}=item;
   return '<article class="card"><div><p class="school">'+escape(r[0])+'</p><h2>'+escape(r[1])+'</h2></div>'+
   '<div class="summary"><span>'+escape(value(r[2]))+'</span><span>116 招生名額 '+escape(value(r[3]))+'</span></div>'+
   '<p class="small"><strong>檢定</strong> '+escape(checkText(r))+'</p><p class="small"><strong>倍率</strong> '+escape(timesText(r))+'</p>'+
-  (isSaved?'<label class="note small">我的備註<textarea rows="2" maxlength="500" data-note="'+id+'" placeholder="例如：想問老師二階要準備什麼">'+escape(saved.get(id))+'</textarea></label>':'')+
+  (Object.values(myGrades).some(Boolean)?'<p class="small"><strong>我的 116 檢定</strong> '+escape(gradeSummary(r).map(([subject,message])=>subject+' '+message).join('、') || '原表未列檢定')+'</p>':'')+
+  (isSaved?savedStatus(id)+'<label class="note small">我的備註<textarea rows="2" maxlength="500" data-note="'+id+'" placeholder="例如：想問老師二階要準備什麼">'+escape(saved.get(id))+'</textarea></label>':'')+
   '<div class="actions"><button data-detail="'+id+'">完整資料</button><button data-compare="'+id+'" aria-pressed="'+compared.has(id)+'">'+(compared.has(id)?'已加入比較':'加入比較')+'</button><button data-save="'+id+'" aria-pressed="'+saved.has(id)+'">'+(saved.has(id)?'已收藏':'收藏')+'</button></div></article>';
 }
 function search() {
@@ -310,12 +448,13 @@ function detail(item) {
   const r=item.row;
   return '<div class="actions"><button data-nav="'+backView+'" data-return>返回'+({search:'查詢',saved:'清單',compare:'比較'}[backView])+'</button><button data-compare="'+item.id+'" aria-pressed="'+compared.has(item.id)+'">'+(compared.has(item.id)?'已加入比較':'加入比較')+'</button><button data-save="'+item.id+'" aria-pressed="'+saved.has(item.id)+'">'+(saved.has(item.id)?'已收藏':'收藏')+'</button></div>'+
   '<h2 class="sectionhead">'+escape(r[0])+' '+escape(r[1])+'</h2><p class="muted">'+escape(r[2])+'・PDF 第 '+escape(r.at(-1))+' 頁</p>'+
-  '<article class="block"><h3>116 學年度招生條件</h3>'+values(head,r,[3,...sequence(4,10)])+'<h3 class="sectionhead">篩選倍率與超額篩選</h3>'+values(head,r,sequence(11,19))+'</article>'+
+  '<article class="block"><h3>116 學年度招生條件</h3>'+values(head,r,[3,...sequence(4,10)])+'<h3 class="sectionhead">篩選倍率與超額篩選</h3>'+values(head,r,sequence(11,19))+stepList(r)+'</article>'+gradeDetail(item)+stageEditor(item.id)+
   '<h3 class="sectionhead">113–115 學年度實際結果</h3><p class="small">同年度若有多筆原表紀錄，以下逐筆顯示。</p>'+
   ['115','114','113'].map(year=>'<article class="block"><h3>'+year+' 學年度</h3>'+(annual(item,year).map((h,i)=> (i?'<hr>':'')+historyBlock(h,r)).join('')||'<p class="muted">原表未列出這個年度的資料。</p>')+'</article>').join('');
 }
 function comparison() {
   const items=[...compared].map(id=>records[id]);
+  const conflicts=overlap(items);
   if(!items.length)return '<h2>比較校系</h2><p>在查詢結果中把想比較的校系加入這裡，一次最多比較 4 筆。</p><button class="primary" data-nav="search">找校系</button>';
   function compareRow(label,show) {
     return '<article class="block"><h3>'+label+'</h3><div class="compare" style="--n:'+items.length+'">'+items.map(item=>'<div><p class="small"><strong>'+escape(item.row[0])+' '+escape(item.row[1])+'</strong></p>'+show(item)+'</div>').join('')+'</div></article>';
@@ -324,8 +463,9 @@ function comparison() {
   '<div class="sectionhead">'+compareRow('選取的校系',item=>'<div class="actions"><button data-detail="'+item.id+'">完整資料</button><button data-compare="'+item.id+'">移除比較</button></div>')+'</div>'+
   compareRow('116 招生名額',x=>'<p>'+escape(value(x.row[3]))+'</p>')+
   compareRow('116 檢定',x=>'<p>'+escape(checkText(x.row))+'</p>')+
-  compareRow('116 篩選倍率',x=>'<p>'+escape(timesText(x.row))+'</p>')+
+  compareRow('116 篩選順序與倍率',x=>stepList(x.row))+
   compareRow('116 同級分超額篩選',x=>'<p>'+escape(value(x.row[19]))+'</p>')+
+  compareRow('116 二階準備',x=>stageSummary(x.id,conflicts.has(x.id)))+
   ['115','114','113'].map(y=>compareRow(y+' 實際篩選與錄取結果',x=>annual(x,y).map(r=>'<p>篩選順序 '+escape(stages(r))+'<br>錄取標準 '+escape(value(r[26]))+'</p>').join('<hr>')||'<p>原表未列</p>')).join('');
 }
 function guide() {
@@ -340,7 +480,7 @@ function render() {
   $('tray').hidden=!compared.size||currentView==='compare';
   $('tray-count').textContent='已選 '+compared.size+'／4 筆校系';
   if(currentView==='search') search();
-  else if(currentView==='saved') screen.innerHTML='<h2>我的清單</h2><p class="small">收藏和備註儲存在此瀏覽器。</p>'+(saved.size?'<div class="grid">'+[...saved.keys()].filter(id=>records[id]).map(id=>card(records[id],true)).join('')+'</div>':'<p>在查詢結果按「收藏」，就能把想再看的校系放在這裡。</p><button class="primary" data-nav="search">找校系</button>');
+  else if(currentView==='saved') screen.innerHTML='<h2>我的清單</h2><p class="small">收藏、討論狀態和備註儲存在此瀏覽器。</p>'+(saved.size?'<div class="stage-copy"><button class="primary" data-copy-saved>複製討論清單</button></div><div class="grid">'+[...saved.keys()].filter(id=>records[id]).map(id=>card(records[id],true)).join('')+'</div>':'<p>在查詢結果按「收藏」，就能把想再看的校系放在這裡。</p><button class="primary" data-nav="search">找校系</button>');
   else if(currentView==='compare') screen.innerHTML=comparison();
   else if(currentView==='guide') screen.innerHTML=guide();
   else screen.innerHTML=detail(records[activeId]);
@@ -382,7 +522,7 @@ document.addEventListener('click',async e=>{
   }
   if(d.save!==undefined){
     const id=Number(d.save);
-    if(saved.has(id))saved.delete(id);else saved.set(id,'');
+    if(saved.has(id)){saved.delete(id);statuses.delete(id);save('admissions116-status-v1',[...statuses]);}else saved.set(id,'');
     save('admissions116-saved-v1',[...saved]);refreshToggle(id,'save');return;
   }
   if(d.compare!==undefined){
@@ -396,6 +536,7 @@ document.addEventListener('click',async e=>{
     const ids=[...compared];compared.clear();save('admissions116-compare-v1',[]);
     ids.forEach(id=>refreshToggle(id,'compare'));return;
   }
+  if(d.copySaved!==undefined){await copyText(savedText(),'已複製討論清單。');return;}
   if(d.copy!==undefined){
     const url=new URL(location.href);url.searchParams.set('compare',[...compared].join(','));
     if(url.protocol==='file:'){notify('上傳此網頁後，即可分享比較連結。');return;}
@@ -403,6 +544,41 @@ document.addEventListener('click',async e=>{
     catch {window.prompt('複製比較連結',url.href);}
   }
 });
+document.addEventListener('change',e=>{
+  const d=e.target.dataset;
+  if(d.grade!==undefined){
+    myGrades[d.grade]=e.target.value;
+    save('admissions116-grades-v1',myGrades);
+    search();
+  }
+  if(d.standard!==undefined){
+    standards[d.standard]=e.target.value;
+    save('admissions116-standards-v1',standards);
+    search();
+  }
+  if(d.status!==undefined && saved.has(Number(d.status))){
+    statuses.set(Number(d.status),e.target.value);
+    save('admissions116-status-v1',[...statuses]);
+  }
+});
+document.addEventListener('submit',e=>{
+  const form=e.target;
+  if(!form.matches('[data-stage]')) return;
+  e.preventDefault();
+  const entry=Object.fromEntries([...new FormData(form)].map(([k,v])=>[k,v.trim()]));
+  if((entry.start || entry.end) && !dateRange(entry)){
+    notify('請輸入有效的 2027 年起日，迄日不能早於起日。');return;
+  }
+  if(entry.source && !/^https:\/\//i.test(entry.source)){
+    notify('簡章網址請使用 https:// 開頭。');return;
+  }
+  const id=Number(form.dataset.stage);
+  if(Object.values(entry).some(Boolean)) stages116.set(id,entry);else stages116.delete(id);
+  save('admissions116-second-v1',[...stages116]);
+  render();
+  notify('二階資料已儲存。');
+});
+$('grade-panel').innerHTML=gradePanel();
 search();
 if(params.has('compare')&&compared.size) navigate('compare',null,false); else render();
 </script>
